@@ -1,0 +1,11 @@
+sentence-transformers
+chromadb
+gradio
+tqdm
+google-genai
+
+
+
+
+
+
