@@ -269,4 +269,6 @@ with gr.Blocks(theme=THEME, css=CUSTOM_CSS, title="سَكينة") as demo:
         )
 
 if __name__ == "__main__":
-    demo.launch(share=True)
+    import os
+    port = int(os.environ.get("PORT", 7860))
+    demo.launch(server_name="0.0.0.0", server_port=port)
