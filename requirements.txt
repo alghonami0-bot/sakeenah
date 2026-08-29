@@ -1,11 +1,9 @@
-sentence-transformers
-chromadb
-gradio
-tqdm
-google-genai
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
 streamlit
-
-
+chromadb
+sentence-transformers
+google-genai
 
 
 
