@@ -134,20 +134,20 @@ class HadithRetriever:
         if not candidate_ids:
             return []
 
-        # Stage 2: deep semantic scoring
-        pairs = [
-            (
-               # OLD CODE (Causing KeyError):
-            # "{normalize_arabic(self.hadith_lookup[cid].get('label', ''))}"
-
-            # NEW SAFE CODE:
+       # Stage 2: deep semantic scoring
+        pairs = []
+        for cid in candidate_ids:
+            # Handle key types safely (str vs int)
             item = self.hadith_lookup.get(str(cid)) or self.hadith_lookup.get(int(cid) if str(cid).isdigit() else cid) or {}
+            
             label = item.get('label', '')
             topic = item.get('topic', '')
             matn = item.get('matn_no_tashkeel', item.get('matn', ''))
-            )
-            for cid in candidate_ids
-        ]
+            
+            # Construct combined text context for reranking
+            doc_text = f"{label} {topic} {matn}".strip()
+            pairs.append((clean_query, doc_text))
+        
         raw_scores = self.reranker.predict(pairs)
 
         # Sort ALL candidates first (not just top FINAL_TOP_K) so duplicates
