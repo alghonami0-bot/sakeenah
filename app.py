@@ -6,7 +6,6 @@
 import os
 import streamlit as st
 from hadith_search import get_retriever, RELEVANCE_THRESHOLD
-
 # --- ضبط إعدادات الصفحة ---
 st.set_page_config(
     page_title="سَكينة",
