@@ -3,7 +3,7 @@ chromadb
 gradio
 tqdm
 google-genai
-
+streamlit
 
 
 
