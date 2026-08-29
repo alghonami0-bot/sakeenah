@@ -137,10 +137,14 @@ class HadithRetriever:
         # Stage 2: deep semantic scoring
         pairs = [
             (
-                clean_query,
-                f"التصنيف: {normalize_arabic(self.hadith_lookup[cid].get('label', ''))} "
-                f"| الموضوع: {normalize_arabic(self.hadith_lookup[cid].get('topic', ''))} "
-                f"| النص: {normalize_arabic(self.hadith_lookup[cid]['matn_no_tashkeel'])}"
+               # OLD CODE (Causing KeyError):
+            # "{normalize_arabic(self.hadith_lookup[cid].get('label', ''))}"
+
+            # NEW SAFE CODE:
+            item = self.hadith_lookup.get(str(cid)) or self.hadith_lookup.get(int(cid) if str(cid).isdigit() else cid) or {}
+            label = item.get('label', '')
+            topic = item.get('topic', '')
+            matn = item.get('matn_no_tashkeel', item.get('matn', ''))
             )
             for cid in candidate_ids
         ]
